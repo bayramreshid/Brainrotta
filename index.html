@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainrotta - Resmi Sitesi</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --accent: #38bdf8;
+            --dev-color: #4ade80;
+        }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg); 
+            color: var(--text);
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+        .container { max-width: 500px; margin: auto; }
+        .card { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+            margin-top: 30px;
+        }
+        h1 { color: var(--accent); font-size: 2.5rem; margin-bottom: 10px; }
+        .price { font-size: 1.5rem; color: #fbbf24; margin-bottom: 20px; }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: none; 
+            border-radius: 8px; 
+            background: #334155;
+            color: white;
+            box-sizing: border-box;
+        }
+        button { 
+            background: var(--accent); 
+            color: white; 
+            border: none; 
+            padding: 15px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        button:active { transform: scale(0.98); }
+        .dev-panel { 
+            display: none; 
+            border: 2px solid var(--dev-color); 
+            animation: fadeIn 0.5s;
+        }
+        .dev-badge {
+            background: var(--dev-color);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>BRAINROTTA</h1>
+        <p>Geleceğin dünyasına hoş geldiniz.</p>
+
+        <div class="card" id="login-section">
+            <div class="price">Aylık Abonelik: ₺150</div>
+            <p>Eğitimlere erişmek ve ekibe katılmak için giriş yapın.</p>
+            <input type="text" id="username" placeholder="Kullanıcı Adı">
+            <input type="password" id="password" placeholder="Şifre">
+            <button onclick="handleLogin()">GİRİŞ YAP / KAYIT OL</button>
+        </div>
+
+        <div id="dev-panel" class="card dev-panel">
+            <span class="dev-badge">GELİŞTİRİCİ ERİŞİMİ</span>
+            <h2 id="welcome-msg"></h2>
+            <p>Brainrotta sistemleri aktif. Tüm yetkiler size tanımlandı.</p>
+            <hr style="border: 0.5px solid #334155;">
+            <div style="text-align: left; padding: 10px;">
+                <p>✅ Sunucu Durumu: Çevrimiçi</p>
+                <p>✅ Veri Tabanı: Bağlı</p>
+                <p>✅ Geliştiriciler: Bayramreshid, Umutefe</p>
+            </div>
+            <button onclick="location.reload()" style="background: #ef4444;">GÜVENLİ ÇIKIŞ</button>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const devKey = "Qw12as34zx56@";
+
+            if ((user === "Bayramreshid" || user === "Umutefe") && pass ===
